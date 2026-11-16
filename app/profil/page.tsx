@@ -38,7 +38,17 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-const reasons = [
+const DEFAULT_PROFIL_TITLE = "Pendidikan untuk Masa Depan";
+
+const FALLBACK_PROFIL_PARAGRAPH =
+  "SMK Plus Melati Samarinda adalah institusi pendidikan vokasi pertama di Samarinda yang mengusung konsep Inkubator Bisnis. Kami fokus mencetak generasi muda yang mandiri secara ekonomi melalui kurikulum enterpreneurship, tanpa meninggalkan akar spiritual keislaman yang kuat. Di sini, siswa tidak hanya dipersiapkan untuk mencari kerja, tetapi dilatih untuk menjadi pencipta peluang kerja. Yayasan Melati, menjadi bagian dari upaya pengembangan sumber daya manusia di Kalimantan Timur, kini ingin menjadi garda terdepan demi tercapainya SDM yang berilmu dan beradab. Sebagai SMK, pembelajaran di SMK Plus Melati menghadirkan 60% praktik dan 40% teori sehingga siswa siap menghadapi dunia kerja.";
+
+const FALLBACK_SOROTAN_TITLE = "Siap Menyambut Era Smart Capital";
+
+const FALLBACK_SOROTAN_DESC =
+  "Ibu Kota Baru menjadi kalangan perkembangan kebutuhan industri yang bertransformasi menjadi lingkungan berteknologi tinggi. SMK Plus Melati menyiapkan lulusan yang berdaya saing untuk lingkungan tersebut.";
+
+const FALLBACK_REASONS = [
   {
     title: "Pemilihan Bidang Keahlian",
     desc: "Beragam pilihan bidang keahlian sesuai minat dan bakat, mengikuti perkembangan era modern dan permintaan industri.",
@@ -59,6 +69,15 @@ const reasons = [
 
 export default async function ProfilPage() {
   const profil = await getContent<ProfilData>("profil");
+  const title = profil.title1?.trim() || DEFAULT_PROFIL_TITLE;
+  const paragraph =
+    profil.paragraphs
+      ?.map((item) => item.trim())
+      .filter(Boolean)
+      .join(" ") || FALLBACK_PROFIL_PARAGRAPH;
+  const reasons = profil.reasons?.length ? profil.reasons : FALLBACK_REASONS;
+  const sorotanTitle = profil.title2?.trim() || FALLBACK_SOROTAN_TITLE;
+  const sorotanDesc = profil.desc2?.trim() || FALLBACK_SOROTAN_DESC;
 
   return (
     <>
@@ -92,24 +111,10 @@ export default async function ProfilPage() {
                 <SectionHeading
                   center={false}
                   eyebrow="Profil Singkat"
-                  title="Pendidikan untuk Masa Depan IKN"
+                  title={title}
                 />
                 <div className="mt-5 space-y-4 leading-relaxed text-foreground/75">
-                  <p>
-                    {profil.paragraphs?.[0] ??
-                      "SMK Plus Melati Samarinda adalah institusi pendidikan vokasi pertama di Samarinda yang mengusung konsep Inkubator Bisnis. Kami fokus mencetak generasi muda yang mandiri secara ekonomi melalui kurikulum enterpreneurship, tanpa meninggalkan akar spiritual keislaman yang kuat. Di sini, siswa tidak hanya dipersiapkan untuk mencari kerja, tetapi dilatih untuk menjadi pencipta peluang kerja."}
-                  </p>
-                  <p>
-                    Yayasan Melati, menjadi bagian dari
-                    upaya pengembangan sumber daya manusia di Kalimantan Timur,
-                    kini ingin menjadi garda terdepan demi tercapainya SDM yang
-                    berilmu dan beradab.
-                  </p>
-                  <p>
-                    Sebagai SMK, pembelajaran di SMK Plus Melati menghadirkan
-                    <strong> 60% praktik dan 40% teori</strong> sehingga siswa
-                    siap menghadapi dunia kerja.
-                  </p>
+                  <p>{paragraph}</p>
                 </div>
               </div>
             </Reveal>
@@ -159,13 +164,10 @@ export default async function ProfilPage() {
                 </div>
                 <div>
                   <h3 className="text-2xl font-extrabold text-primary-dark">
-                    Siap Menyambut Era Smart Capital
+                    {sorotanTitle}
                   </h3>
                   <p className="mt-4 leading-relaxed text-foreground/75">
-                    Ibu Kota Baru menjadi kalangan perkembangan kebutuhan
-                    industri yang bertransformasi menjadi lingkungan
-                    berteknologi tinggi. SMK Plus Melati menyiapkan lulusan yang
-                    berdaya saing untuk lingkungan tersebut.
+                    {sorotanDesc}
                   </p>
                 </div>
               </ClayCard>

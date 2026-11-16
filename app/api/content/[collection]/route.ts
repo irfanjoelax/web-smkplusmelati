@@ -37,6 +37,7 @@ const REVALIDATE_ROUTES: Record<ContentKey, string[]> = {
   profil: ["/profil"],
   testimoniOrtu: ["/alumni"],
   spmbSetting: ["/spmb"],
+  hubungiKami: ["/hubungi-kami"],
 };
 
 const DELETE_SECTIONS: Record<ContentKey, (string | null)[]> = {
@@ -53,6 +54,7 @@ const DELETE_SECTIONS: Record<ContentKey, (string | null)[]> = {
   profil: ["paragraphs", "reasons"],
   testimoniOrtu: [null],
   spmbSetting: ["steps"],
+  hubungiKami: [null],
 };
 
 const IMAGE_SECTIONS: Partial<Record<ContentKey, (string | null)[]>> = {
@@ -171,6 +173,41 @@ export async function PUT(
       ))
   ) {
     return NextResponse.json({ error: "Data prosedur SPMB tidak valid." }, { status: 400 });
+  }
+  if (
+    collection === "hubungiKami" &&
+    (!("image" in body) || typeof body.image !== "string")
+  ) {
+    return NextResponse.json({ error: "Data foto hubungi kami tidak valid." }, { status: 400 });
+  }
+  if (
+    collection === "profil" &&
+    (!("title1" in body) ||
+      typeof body.title1 !== "string" ||
+      !("paragraphs" in body) ||
+      !Array.isArray(body.paragraphs) ||
+      body.paragraphs.length !== 1 ||
+      typeof body.paragraphs[0] !== "string" ||
+      !body.paragraphs[0].trim() ||
+      !("title2" in body) ||
+      typeof body.title2 !== "string" ||
+      !body.title2.trim() ||
+      !("desc2" in body) ||
+      typeof body.desc2 !== "string" ||
+      !body.desc2.trim() ||
+      !("reasons" in body) ||
+      !Array.isArray(body.reasons) ||
+      body.reasons.some(
+        (reason) =>
+          !reason ||
+          typeof reason !== "object" ||
+          typeof reason.title !== "string" ||
+          typeof reason.desc !== "string" ||
+          !reason.title.trim() ||
+          !reason.desc.trim(),
+      ))
+  ) {
+    return NextResponse.json({ error: "Data profil tidak valid." }, { status: 400 });
   }
   if (
     collection === "berita" &&

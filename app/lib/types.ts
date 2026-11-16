@@ -190,6 +190,10 @@ export type ProfilData = {
   desc2: string;
 };
 
+export type HubungiKamiData = {
+  image: string;
+};
+
 export type Beranda = {
   heroVideoUrl?: string;
   ppdbImage?: string;

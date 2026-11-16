@@ -6,8 +6,9 @@ import JsonLd from "@/app/components/JsonLd";
 import PageHero from "@/app/components/PageHero";
 import Reveal from "@/app/components/Reveal";
 import LocalImage from "@/app/components/LocalImage";
-import { IMAGES } from "@/app/components/images";
 import { CONTACT, SOCIALS } from "@/app/components/site";
+import { getContent } from "@/app/lib/content";
+import type { HubungiKamiData } from "@/app/lib/types";
 import { breadcrumbSchema } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -67,7 +68,9 @@ const contactItems = [
   },
 ];
 
-export default function HubungiKamiPage() {
+export default async function HubungiKamiPage() {
+  const hubungiKami = await getContent<HubungiKamiData>("hubungiKami");
+
   return (
     <>
       <Header />
@@ -151,17 +154,19 @@ export default function HubungiKamiPage() {
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-6">
-                  <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_rgba(16,112,176,0.08)]">
-                    <LocalImage
-                      src={IMAGES.ppdb2}
-                      alt="SPMB SMK Plus Melati"
-                      width={800}
-                      height={600}
-                      className="block h-auto max-h-[560px] w-full object-cover"
-                    />
+                {hubungiKami.image && (
+                  <div className="p-4 sm:p-6">
+                    <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_rgba(16,112,176,0.08)]">
+                      <LocalImage
+                        src={hubungiKami.image}
+                        alt="SPMB SMK Plus Melati"
+                        width={800}
+                        height={600}
+                        className="block h-auto max-h-[560px] w-full object-cover"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="px-4 pb-4 sm:px-6 sm:pb-6">
                   <div className="clay-inset rounded-2xl p-5 text-sm leading-7 text-foreground/75 sm:p-6">

@@ -17,6 +17,7 @@ const COLLECTION_LABELS: Record<ContentKey, string> = {
   profil: "profil",
   testimoniOrtu: "testimoni orang tua",
   spmbSetting: "pengaturan SPMB",
+  hubungiKami: "hubungi kami",
 };
 
 function itemLabel(value: unknown): string | undefined {

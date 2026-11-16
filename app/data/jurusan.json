@@ -24,19 +24,19 @@
       "title": "Karier Lulusan TJKT",
       "description": "Teknisi jaringan, administrator server, network engineer, teknisi komputer, hingga technopreneur di bidang IT."
     },
-    "image": "/uploads/1790407613490-aef12b455794.jpg",
+    "image": "/uploads/1794853022130-15f098dfff84.jpg",
     "practiceImages": [
       {
-        "image": "/uploads/1790405468543-6d3004eb3386.jpg",
-        "title": "pazriansopian"
+        "image": "/uploads/1794854818678-ea1ab07b5d68.webp",
+        "title": "Praktik jaringan"
       },
       {
-        "image": "/uploads/1790406471983-7cd55141f79f.jpg",
-        "title": "parmen"
+        "image": "/uploads/1794854840257-e6fb70cc05b4.webp",
+        "title": "Praktik instalasi jaringan"
       },
       {
-        "image": "/uploads/1790408690999-5699f6513f47.jpg",
-        "title": "kemana"
+        "image": "/uploads/1794854866037-89328794c043.webp",
+        "title": "Praktik instalasi jalur listrik pc"
       }
     ]
   },
@@ -65,49 +65,20 @@
       "title": "Karier Lulusan Kuliner",
       "description": "Chef, pastry, food stylist, manajer restoran, wirausahawan kuliner, hingga pelaku usaha catering dan UMKM makanan."
     },
-    "image": "",
-    "practiceImages": []
-  },
-  {
-    "id": "bisdig",
-    "name": "Bisdig",
-    "fullName": "Bisnis Digital",
-    "image": "",
-    "description": "Deskripsi singkat jurusan.",
-    "whyTitle": "Mengapa Memilih Bisdig?",
-    "whyText": "Jelaskan alasan memilih jurusan ini.",
-    "skills": [],
-    "practiceImages": [],
-    "card1": {
-      "chip": "Keunggulan",
-      "title": "Keunggulan Jurusan",
-      "description": "Jelaskan keunggulan jurusan."
-    },
-    "card2": {
-      "chip": "Prospek",
-      "title": "Prospek Lulusan",
-      "description": "Jelaskan prospek lulusan."
-    }
-  },
-  {
-    "id": "e-office",
-    "name": "E-Office",
-    "fullName": "Perkantoran Digital",
-    "image": "",
-    "description": "Deskripsi singkat jurusan.",
-    "whyTitle": "Mengapa Memilih E-Office?",
-    "whyText": "Jelaskan alasan memilih jurusan ini.",
-    "skills": [],
-    "practiceImages": [],
-    "card1": {
-      "chip": "Keunggulan",
-      "title": "Keunggulan Jurusan",
-      "description": "Jelaskan keunggulan jurusan."
-    },
-    "card2": {
-      "chip": "Prospek",
-      "title": "Prospek Lulusan",
-      "description": "Jelaskan prospek lulusan."
-    }
+    "image": "/uploads/1794854270998-3a21dd13ade9.webp",
+    "practiceImages": [
+      {
+        "image": "/uploads/1794854306945-5ff4838f14be.webp",
+        "title": "Praktik pembuatan kue bolu"
+      },
+      {
+        "image": "/uploads/1794854336752-32d772c289b9.webp",
+        "title": "Praktik pemotongan semangka bervariasi"
+      },
+      {
+        "image": "/uploads/1794854389491-1d3688b9db58.webp",
+        "title": "Praktik penataan makanan"
+      }
+    ]
   }
 ]

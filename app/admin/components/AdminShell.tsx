@@ -19,6 +19,7 @@ import {
   LogoutIcon,
   MenuIcon,
   NewspaperIcon,
+  PhoneIcon,
   SparklesIcon,
   TrophyIcon,
   UsersIcon,
@@ -36,6 +37,7 @@ const NAV = [
   { href: "/admin/ekskul", label: "Ekstrakurikuler", icon: SparklesIcon },
   { href: "/admin/fasilitas", label: "Fasilitas", icon: BuildingIcon },
   { href: "/admin/berita", label: "Berita", icon: NewspaperIcon },
+  { href: "/admin/hubungi-kami", label: "Hubungi Kami", icon: PhoneIcon },
   { href: "/admin/spmb-setting", label: "SPMB", icon: ClipboardIcon },
   { href: "/admin/beranda", label: "Pengaturan Beranda", icon: GearIcon },
 ];

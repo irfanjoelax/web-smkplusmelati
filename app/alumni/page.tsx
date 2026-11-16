@@ -88,8 +88,8 @@ export default async function AlumniPage() {
             ) : (
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {featuredAlumni.map((item, index) => (
-                  <ClayCard key={`${item.name}-${item.graduationYear}-${index}`} hover className="flex h-full min-w-0 items-start gap-3 overflow-hidden p-3.5">
-                    <div className="clay-inset h-24 w-24 shrink-0 overflow-hidden rounded-2xl p-1.5 sm:h-28 sm:w-24">
+                  <ClayCard key={`${item.name}-${item.graduationYear}-${index}`} hover className="h-full min-w-0 overflow-hidden p-3.5">
+                    <div className="clay-inset float-left mr-3 mb-1 h-24 w-24 overflow-hidden rounded-2xl p-1.5 sm:h-28 sm:w-24">
                       <LocalImage
                         src={item.image}
                         alt={`Foto ${item.name}`}
@@ -99,7 +99,7 @@ export default async function AlumniPage() {
                         placeholderClassName="h-full rounded-xl p-2 [&_p]:hidden [&_svg]:h-7 [&_svg]:w-7"
                       />
                     </div>
-                    <div className="min-w-0 flex-1 py-0.5">
+                    <div className="min-w-0 py-0.5">
                       <h2 className="[overflow-wrap:anywhere] text-base font-extrabold leading-tight text-primary-dark">{item.name}</h2>
                       <p className="mt-1 [overflow-wrap:anywhere] text-xs font-semibold leading-snug text-foreground/65">
                         Lulus {item.graduationYear} · {item.major}
@@ -107,7 +107,7 @@ export default async function AlumniPage() {
                       <span className="mt-2 inline-flex rounded-full bg-accent-soft px-2 py-0.5 text-[0.65rem] font-extrabold text-accent-dark">
                         {item.status}
                       </span>
-                      <p className="mt-1.5 line-clamp-3 [overflow-wrap:anywhere] text-xs leading-relaxed text-foreground/70">{item.testimonial}</p>
+                      <p className="mt-1.5 [overflow-wrap:anywhere] text-xs leading-relaxed text-foreground/70">{item.testimonial}</p>
                     </div>
                   </ClayCard>
                 ))}

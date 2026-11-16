@@ -105,11 +105,11 @@
   }
 
   #guru article:first-of-type::before {
-    background-image: url("/images/pelatihan-wirausaha.jpg");
+    background-image: url("/images/website/promo-alumni.jpg");
   }
 
   #guru article:nth-of-type(2)::before {
-    background-image: url("/images/pelatihan-android.jpg");
+    background-image: url("/images/website/promo-umum.jpg");
   }
 
   #guru article > .mt-7.space-y-3 {
@@ -145,15 +145,15 @@
   }
 
   #beasiswa article:nth-of-type(1)::after {
-    background-image: url("/images/pelatihan-wirausaha.jpg");
+    background-image: url("/images/website/beasiswa-prestasi.jpg");
   }
 
   #beasiswa article:nth-of-type(2)::after {
-    background-image: url("/images/mengaji.jpg");
+    background-image: url("/images/website/beasiswa-tahfidz.jpg");
   }
 
   #beasiswa article:nth-of-type(3)::after {
-    background-image: url("/images/asrama-sholat.jpg");
+    background-image: url("/images/website/beasiswa-keluarga.jpg");
   }
 
   #beasiswa article:nth-of-type(n + 4)::after {

@@ -19,7 +19,8 @@ export type ContentKey =
   | "program"
   | "profil"
   | "testimoniOrtu"
-  | "spmbSetting";
+  | "spmbSetting"
+  | "hubungiKami";
 
 export const COLLECTION_FILES: Record<ContentKey, string> = {
   alumni: "alumni.json",
@@ -35,6 +36,7 @@ export const COLLECTION_FILES: Record<ContentKey, string> = {
   profil: "profil.json",
   testimoniOrtu: "testimoni-ortu.json",
   spmbSetting: "spmb-setting.json",
+  hubungiKami: "hubungi-kami.json",
 };
 
 /**

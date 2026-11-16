@@ -43,6 +43,7 @@ const ACTIVITY_LINKS: Record<string, string> = {
   beranda: "/admin/beranda",
   ekskul: "/admin/ekskul",
   berita: "/admin/berita",
+  hubungiKami: "/admin/hubungi-kami",
 };
 
 function relativeTime(timestamp: string, now: number): string {

@@ -16,7 +16,8 @@ export type ContentSaveKey =
   | "program"
   | "profil"
   | "testimoniOrtu"
-  | "spmbSetting";
+  | "spmbSetting"
+  | "hubungiKami";
 
 export function useManualSave(key: ContentSaveKey, data: unknown) {
   const [isSaving, setIsSaving] = useState(false);

@@ -101,28 +101,23 @@ export default function Footer() {
                   href={CONTACT.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-white"
+                  className="transition-colors hover:text-accent"
                 >
                   {CONTACT.phone}
                 </a>{" "}
-                <span className="text-white/60">({CONTACT.phonePerson})</span>
+                <span>({CONTACT.phonePerson})</span>
               </p>
               <p>
                 <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-white"
+                  className="transition-colors hover:text-accent"
                 >
                   {CONTACT.email}
                 </a>
               </p>
             </address>
-            <div className="mt-5">
-              <Link href="/hubungi-spmb" className="clay-btn clay-btn-accent text-sm">
-                Daftar SPMB Sekarang
-              </Link>
-            </div>
           </div>
         </div>
         <div className="relative border-t border-white/15 bg-white/10 px-8 py-4 text-center text-xs font-medium text-white/70">
