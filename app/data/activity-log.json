@@ -1,37 +1,37 @@
 [
   {
     "action": "edit",
-    "collection": "testimoniOrtu",
-    "label": "Edit testimoni orang tua \"Ibrahim\"",
-    "id": "2b2d1335-75de-4dae-95d2-2ffbef572e55",
-    "timestamp": "2026-11-16T22:59:55.084Z"
+    "collection": "beranda",
+    "label": "Edit beranda",
+    "id": "434627a5-c96b-421f-99aa-1f5cb3650c80",
+    "timestamp": "2026-11-17T02:08:25.788Z"
   },
   {
     "action": "edit",
-    "collection": "testimoniOrtu",
-    "label": "Edit testimoni orang tua \"Suprato\"",
-    "id": "b63efb80-ee74-4acd-9cb1-6bc00c9f0763",
-    "timestamp": "2026-11-16T22:59:34.848Z"
-  },
-  {
-    "action": "edit",
-    "collection": "testimoniOrtu",
-    "label": "Edit testimoni orang tua \"Suprato\"",
-    "id": "1df29f1b-1ec2-4074-a893-354eb7aa851c",
-    "timestamp": "2026-11-16T22:58:58.707Z"
+    "collection": "beranda",
+    "label": "Edit beranda",
+    "id": "5bfff57b-2e98-41fd-a032-3def5f7b4cc0",
+    "timestamp": "2026-11-17T02:08:20.649Z"
   },
   {
     "action": "delete",
-    "collection": "program",
-    "label": "Hapus program \"Program punya gue\"",
-    "id": "6772807d-1fe7-4afb-bfa0-13d24e557702",
-    "timestamp": "2026-11-16T22:51:54.652Z"
+    "collection": "ekskul",
+    "label": "Hapus ekskul \",\"",
+    "id": "c9427984-dbad-4918-9b87-eefbd6e7bde3",
+    "timestamp": "2026-11-17T02:05:04.376Z"
   },
   {
     "action": "add",
-    "collection": "program",
-    "label": "Tambah program \"Program punya gue\"",
-    "id": "97eca01b-17a2-48a7-b467-4a415e2b9cc4",
-    "timestamp": "2026-11-16T22:51:27.666Z"
+    "collection": "ekskul",
+    "label": "Tambah ekskul \",\"",
+    "id": "13d2ef35-14c9-416a-9279-3316dbbcbf4b",
+    "timestamp": "2026-11-17T02:04:56.002Z"
+  },
+  {
+    "action": "delete",
+    "collection": "jurusan",
+    "label": "Hapus jurusan \"TET\"",
+    "id": "f613bc7d-66ca-470c-b3a3-1b1b8133c8a4",
+    "timestamp": "2026-11-17T02:03:50.302Z"
   }
 ]

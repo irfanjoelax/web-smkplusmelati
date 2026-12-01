@@ -69,11 +69,6 @@
   ],
   "ekskulPreview": [
     {
-      "name": "Barista",
-      "href": "/ekskul",
-      "image": "/uploads/1791250259918-4241a475160f.jpg"
-    },
-    {
       "name": "English Club",
       "href": "/ekskul",
       "image": "/uploads/1791250043805-c7660a653455.jpg"
@@ -87,6 +82,11 @@
       "name": "Conten creator",
       "href": "/ekskul",
       "image": "/uploads/1791250407275-af0b5dd2c6f9.jpg"
+    },
+    {
+      "name": "Coding club",
+      "href": "/ekskul",
+      "image": "/uploads/1791250342629-6a0e482b8a2e.jpg"
     }
   ],
   "facilities": [
