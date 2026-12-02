@@ -192,6 +192,10 @@ export type ProfilData = {
 
 export type HubungiKamiData = {
   image: string;
+  address?: string;
+  phone?: string;
+  phonePerson?: string;
+  email?: string;
 };
 
 export type Beranda = {

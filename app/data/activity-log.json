@@ -1,37 +1,37 @@
 [
   {
     "action": "edit",
-    "collection": "beranda",
-    "label": "Edit beranda",
-    "id": "434627a5-c96b-421f-99aa-1f5cb3650c80",
-    "timestamp": "2026-11-17T02:08:25.788Z"
+    "collection": "hubungiKami",
+    "label": "Edit hubungi kami",
+    "id": "efbb526c-fa21-4cb6-adb0-3aa9e4fbce4f",
+    "timestamp": "2026-12-02T00:05:59.880Z"
   },
   {
     "action": "edit",
-    "collection": "beranda",
-    "label": "Edit beranda",
-    "id": "5bfff57b-2e98-41fd-a032-3def5f7b4cc0",
-    "timestamp": "2026-11-17T02:08:20.649Z"
+    "collection": "hubungiKami",
+    "label": "Edit hubungi kami",
+    "id": "ddb53bce-21bf-4f7d-81b2-046e848a5b49",
+    "timestamp": "2026-12-02T00:05:43.637Z"
   },
   {
-    "action": "delete",
-    "collection": "ekskul",
-    "label": "Hapus ekskul \",\"",
-    "id": "c9427984-dbad-4918-9b87-eefbd6e7bde3",
-    "timestamp": "2026-11-17T02:05:04.376Z"
+    "action": "edit",
+    "collection": "hubungiKami",
+    "label": "Edit hubungi kami",
+    "id": "b4a1a82f-359f-4cb3-a41e-540fe498db68",
+    "timestamp": "2026-12-01T23:50:38.380Z"
   },
   {
-    "action": "add",
-    "collection": "ekskul",
-    "label": "Tambah ekskul \",\"",
-    "id": "13d2ef35-14c9-416a-9279-3316dbbcbf4b",
-    "timestamp": "2026-11-17T02:04:56.002Z"
+    "action": "edit",
+    "collection": "hubungiKami",
+    "label": "Edit hubungi kami",
+    "id": "565c6170-ee98-40d4-a134-47fb3d176170",
+    "timestamp": "2026-12-01T23:49:27.681Z"
   },
   {
-    "action": "delete",
-    "collection": "jurusan",
-    "label": "Hapus jurusan \"TET\"",
-    "id": "f613bc7d-66ca-470c-b3a3-1b1b8133c8a4",
-    "timestamp": "2026-11-17T02:03:50.302Z"
+    "action": "edit",
+    "collection": "hubungiKami",
+    "label": "Edit hubungi kami",
+    "id": "31a6bfe7-8099-4923-87ad-54927aadae94",
+    "timestamp": "2026-12-01T23:49:02.308Z"
   }
 ]

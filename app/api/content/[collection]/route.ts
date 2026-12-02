@@ -176,9 +176,14 @@ export async function PUT(
   }
   if (
     collection === "hubungiKami" &&
-    (!("image" in body) || typeof body.image !== "string")
+    (!("image" in body) ||
+      typeof body.image !== "string" ||
+      ("address" in body && typeof body.address !== "string") ||
+      ("phone" in body && typeof body.phone !== "string") ||
+      ("phonePerson" in body && typeof body.phonePerson !== "string") ||
+      ("email" in body && typeof body.email !== "string"))
   ) {
-    return NextResponse.json({ error: "Data foto hubungi kami tidak valid." }, { status: 400 });
+    return NextResponse.json({ error: "Data hubungi kami tidak valid." }, { status: 400 });
   }
   if (
     collection === "profil" &&
