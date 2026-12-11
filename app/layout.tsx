@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Sekolah SMK swasta keunggulan di Samarinda Seberang, Kalimantan Timur dengan jurusan TJKT dan Kuliner. Sekolah Kewirausahaan yang Bertakwa.",
+    "Sekolah SMK swasta keunggulan di Samarinda Seberang, Kalimantan Timur dengan jurusan TJKT dan Kuliner. CREATE THE CREATOR.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   keywords: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
         url: absoluteUrl("/images/hero.jpg"),
         width: 1200,
         height: 630,
-        alt: `Logo ${SITE_NAME}`,
+        alt: `Kegiatan siswa ${SITE_NAME}`,
       },
     ],
   },

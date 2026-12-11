@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import CtaSection from "@/app/components/CtaSection";
 import Footer from "@/app/components/Footer";
 import Header from "@/app/components/Header";
 import ImageCard from "@/app/components/ImageCard";
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: item.title,
     description: item.description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "id_ID", url: path, title: `${item.title} | SMK Plus Melati Samarinda`, description: item.description },
-    twitter: { card: "summary_large_image", title: `${item.title} | SMK Plus Melati Samarinda`, description: item.description },
+    openGraph: { type: "website", locale: "id_ID", url: path, title: `${item.title} | SMK Plus Melati Samarinda`, description: item.description, images: [item.cards[0]?.image || "/images/hero.jpg"] },
+    twitter: { card: "summary_large_image", title: `${item.title} | SMK Plus Melati Samarinda`, description: item.description, images: [item.cards[0]?.image || "/images/hero.jpg"] },
   };
 }
 
@@ -39,7 +40,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Header />
-      <JsonLd data={breadcrumbSchema([{ name: "Program", path }, { name: item.title, path }])} />
+      <JsonLd data={breadcrumbSchema([{ name: item.title, path }])} />
       <JsonLd data={programSchema({ title: item.title, path, description: item.description })} />
       <main className="flex-1">
         <PageHero eyebrow="Program Unggulan" title={item.title} description={item.description} />
@@ -53,9 +54,9 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {item.section?.type === "list" && item.section.items && item.section.items.length > 0 && (
+        {item.section?.items && item.section.items.length > 0 && (
           <section className="px-4 pb-24">
-            <div className="clay-card mx-auto max-w-5xl p-8 sm:p-12">
+            <div className="clay-card mx-auto max-w-6xl p-8 sm:p-12">
               <h2 className="text-center text-2xl font-extrabold text-primary-dark">{item.section.title}</h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {item.section.items.map((text, index) => (
@@ -69,14 +70,10 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {item.section?.type === "text" && item.section.text && (
-          <section className="px-4 pb-24">
-            <div className="clay-card mx-auto max-w-4xl p-8 text-center sm:p-12">
-              <span className="clay-chip clay-chip-primary">{item.section.title}</span>
-              <p className="mt-6 leading-relaxed text-foreground/75">{item.section.text}</p>
-            </div>
-          </section>
-        )}
+        <CtaSection
+          title={`Tertarik dengan ${item.title}?`}
+          description="Bergabunglah bersama SMK Plus Melati Samarinda dan raih keunggulan kompetensi di era modern."
+        />
       </main>
       <Footer />
     </>

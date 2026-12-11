@@ -23,7 +23,22 @@
       "chip": "Prospek",
       "title": "Karier Lulusan TJKT",
       "description": "Teknisi jaringan, administrator server, network engineer, teknisi komputer, hingga technopreneur di bidang IT."
-    }
+    },
+    "image": "/uploads/1794853022130-15f098dfff84.jpg",
+    "practiceImages": [
+      {
+        "image": "/uploads/1794854818678-ea1ab07b5d68.webp",
+        "title": "Praktik jaringan"
+      },
+      {
+        "image": "/uploads/1794854840257-e6fb70cc05b4.webp",
+        "title": "Praktik instalasi jaringan"
+      },
+      {
+        "image": "/uploads/1794854866037-89328794c043.webp",
+        "title": "Praktik instalasi jalur listrik pc"
+      }
+    ]
   },
   {
     "id": "kuliner",
@@ -49,6 +64,21 @@
       "chip": "Prospek",
       "title": "Karier Lulusan Kuliner",
       "description": "Chef, pastry, food stylist, manajer restoran, wirausahawan kuliner, hingga pelaku usaha catering dan UMKM makanan."
-    }
+    },
+    "image": "/uploads/1794854270998-3a21dd13ade9.webp",
+    "practiceImages": [
+      {
+        "image": "/uploads/1794854306945-5ff4838f14be.webp",
+        "title": "Praktik pembuatan kue bolu"
+      },
+      {
+        "image": "/uploads/1794854336752-32d772c289b9.webp",
+        "title": "Praktik pemotongan semangka bervariasi"
+      },
+      {
+        "image": "/uploads/1794854389491-1d3688b9db58.webp",
+        "title": "Praktik penataan makanan"
+      }
+    ]
   }
 ]

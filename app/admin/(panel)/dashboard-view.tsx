@@ -34,6 +34,7 @@ type Props = {
 const ITEMS_PER_PAGE = 5;
 
 const ACTIVITY_LINKS: Record<string, string> = {
+  alumni: "/admin/alumni",
   guru: "/admin/guru",
   visiMisi: "/admin/visi-misi",
   jurusan: "/admin/jurusan",
@@ -42,6 +43,7 @@ const ACTIVITY_LINKS: Record<string, string> = {
   beranda: "/admin/beranda",
   ekskul: "/admin/ekskul",
   berita: "/admin/berita",
+  hubungiKami: "/admin/hubungi-kami",
 };
 
 function relativeTime(timestamp: string, now: number): string {

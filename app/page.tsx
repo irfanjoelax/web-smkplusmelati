@@ -4,6 +4,7 @@ import AnimatedNumber from "@/app/components/AnimatedNumber";
 import ClayCard from "@/app/components/ClayCard";
 import Footer from "@/app/components/Footer";
 import Header from "@/app/components/Header";
+import HeroVideo from "@/app/components/HeroVideo";
 import LocalImage from "@/app/components/LocalImage";
 import Reveal from "@/app/components/Reveal";
 import SectionHeading from "@/app/components/SectionHeading";
@@ -16,6 +17,7 @@ import { getProgramData } from "@/app/lib/program";
 import type { Beranda, IconKey } from "@/app/lib/types";
 import JsonLd from "@/app/components/JsonLd";
 import { websiteSchema } from "@/app/lib/seo";
+import { getYouTubeVideoId } from "@/app/lib/youtube";
 
 export const revalidate = 60;
 
@@ -29,15 +31,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "/",
-    title: "SMK Plus Melati Samarinda — Sekolah Kewirausahaan yang Bertakwa",
+    title: "SMK Plus Melati Samarinda — CREATE THE CREATOR",
     description:
       "Sekolah SMK swasta keunggulan di Samarinda Seberang. Jurusan TJKT dan Kuliner, program asrama, keagamaan, prestasi siswa, dan SPMB 2026.",
+    images: ["/images/hero.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SMK Plus Melati Samarinda — Sekolah Kewirausahaan yang Bertakwa",
+    title: "SMK Plus Melati Samarinda — CREATE THE CREATOR",
     description:
       "Sekolah SMK swasta keunggulan di Samarinda Seberang. Jurusan TJKT dan Kuliner, program asrama, keagamaan, prestasi siswa, dan SPMB 2026.",
+    images: ["/images/hero.jpg"],
   },
 };
 
@@ -47,7 +51,8 @@ export default async function Home() {
     getJurusanData(),
     getProgramData(),
   ]);
-  const { heroImage, ppdbImage, stats, ekskulPreview, facilities } = beranda;
+  const { heroVideoUrl = "", ppdbImage, stats, ekskulPreview, facilities } = beranda;
+  const heroVideoId = getYouTubeVideoId(heroVideoUrl);
   const majorIcons: IconKey[] = ["network", "chef"];
   const majors = jurusan.map((item, index) => ({
     id: item.id,
@@ -67,7 +72,7 @@ export default async function Home() {
     ...programData.map((item) => ({
       id: item.id,
       title: item.title,
-      desc: item.summary,
+      desc: item.description,
       href: `/program-${item.id}`,
       icon: item.icon,
     })),
@@ -79,17 +84,18 @@ export default async function Home() {
       <JsonLd data={websiteSchema()} />
 
       <main className="flex-1">
-        {/* ===== HERO — dominan biru ===== */}
-        <section className="px-4 pt-10 sm:pt-14">
-          <div className="clay-card-blue relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]">
-            <span className="clay-orb h-40 w-40 -right-12 -top-12 animate-float-orb opacity-90" />
-            <span className="clay-orb-ghost h-48 w-48 -left-16 -top-20" />
-            <span className="clay-blob h-64 w-64 -bottom-20 -right-16 animate-blob-morph" />
+        {/* ===== HERO ===== */}
+        <section className="relative isolate flex min-h-svh w-full items-center justify-center overflow-hidden bg-primary-darker px-4 pb-16 pt-32 sm:pb-20 sm:pt-36">
+          <HeroVideo
+            key={heroVideoId ?? "hero-video"}
+            videoId={heroVideoId}
+          />
+          <div className="absolute inset-0 bg-primary-dark/20" />
 
-            <div className="relative grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-2 lg:p-14">
-              <Reveal className="text-center lg:text-left">
-                <span className="clay-chip-blue mx-auto mb-5 lg:mx-0">
-                  👋 Selamat Datang di
+          <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
+            <Reveal className="text-center">
+                <span className="clay-chip-blue mx-auto mb-5">
+                  ✨ CREATE THE CREATOR
                 </span>
                 <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
                   SMK Plus Melati{" "}
@@ -98,35 +104,22 @@ export default async function Home() {
                   </span>
                 </h1>
                 <p className="mt-4 text-lg font-extrabold tracking-wider text-accent">
-Sekolah Kewirausahaan yang Bertakwa
+                  GAK CUMA SEKOLAH, TAPI JADI PENGUSAHA!
                 </p>
-                <p className="mx-auto mt-5 max-w-xl leading-relaxed text-white/85 lg:mx-0">
+                <p className="mx-auto mt-5 max-w-xl leading-relaxed text-white/85">
                   Sekolah SMK Swasta Keunggulan di Samarinda Seberang. Mencetak
                   SDM bermutu dengan sikap dan akhlak yang mulia, siap bersaing
                   di dunia industri.
                 </p>
-                <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <Link href="/spmb" className="clay-btn clay-btn-accent">
                     SPMB 2026
                   </Link>
-                  <Link href="/hubungi-kami" className="clay-btn clay-btn-light">
+                  <Link href="/profil" className="clay-btn clay-btn-light">
                     Jelajah Sekolah
                   </Link>
                 </div>
-              </Reveal>
-
-              <Reveal delay={120} className="relative mx-auto w-full max-w-md">
-                <div className="clay-inset overflow-hidden rounded-[2rem] p-2">
-                  <LocalImage
-                    src={heroImage || IMAGES.hero}
-                    alt="Suasana SMK Plus Melati Samarinda"
-                    width={1280}
-                    height={800}
-                    className="h-72 w-full rounded-[1.6rem] object-fill sm:h-96"
-                  />
-                </div>
-              </Reveal>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -178,9 +171,9 @@ Sekolah Kewirausahaan yang Bertakwa
                         <p className="text-xs font-bold uppercase tracking-wide text-accent-dark">
                           {m.full}
                         </p>
-                        <p className="mt-0.5 text-2xl font-extrabold text-primary-dark group-hover:text-primary">
+                        <h3 className="mt-0.5 text-2xl font-extrabold text-primary-dark group-hover:text-primary">
                           {m.title}
-                        </p>
+                        </h3>
                         <p className="mt-2 text-sm leading-relaxed text-foreground/70">
                           {m.desc}
                         </p>
@@ -204,17 +197,17 @@ Sekolah Kewirausahaan yang Bertakwa
             <div className="mt-10">
               <LogoMarquee
                 logos={[
-                  { src: "/images/partners/asiakomputer.jpg", alt: "Asia Computer" },
-                  { src: "/images/partners/decafe.jpg", alt: "Decafe" },
-                  { src: "/images/partners/hotelmesra.jpg", alt: "Hotel Mesra" },
+                  { src: "/images/partners/asiakomputer.webp", alt: "Asia Computer" },
+                  { src: "/images/partners/decafe.webp", alt: "Decafe" },
+                  { src: "/images/partners/hotelmesra.webp", alt: "Hotel Mesra" },
                   {
-                    src: "/images/partners/kaltim multi boga utama bontang.jpg",
+                    src: "/images/partners/kaltim multi boga utama bontang.webp",
                     alt: "Kaltim Multi Boga Utama Bontang",
                   },
-                  { src: "/images/partners/lintasmaya.jpg", alt: "Lintasmaya Multimedia" },
-                  { src: "/images/partners/pln.png", alt: "PLN Nusantara Renewables" },
-                  { src: "/images/partners/polda kaltim.png", alt: "Polda Kaltim" },
-                  { src: "/images/partners/smartcomputer.jpg", alt: "Smart Computer" },
+                  { src: "/images/partners/lintasmaya.webp", alt: "Lintasmaya Multimedia" },
+                  { src: "/images/partners/pln.webp", alt: "PLN Nusantara Renewables" },
+                  { src: "/images/partners/polda kaltim.webp", alt: "Polda Kaltim" },
+                  { src: "/images/partners/smartcomputer.webp", alt: "Smart Computer" },
                 ]}
               />
             </div>
@@ -240,7 +233,7 @@ Sekolah Kewirausahaan yang Bertakwa
               />
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {programs.map((p) => (
-                  <Link key={p.title} href={p.href} className="group">
+                  <Link key={p.title} href={p.href} className="group block h-full">
                     <ClayCard
                       hover
                       className="relative flex h-full flex-col overflow-hidden p-6"
@@ -254,8 +247,8 @@ Sekolah Kewirausahaan yang Bertakwa
                       <p className="mt-2 text-sm leading-relaxed text-foreground/70">
                         {p.desc}
                       </p>
-                      <p className="mt-5 text-sm font-bold text-primary transition-transform duration-300 group-hover:translate-x-1">
-                        Selengkapnya →
+                      <p className="mt-auto pt-5 text-sm font-bold text-primary transition-transform duration-300 group-hover:translate-x-1">
+                        Selengkapnya
                       </p>
                     </ClayCard>
                   </Link>

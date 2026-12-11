@@ -4,9 +4,34 @@ export type Teacher = {
   image: string;
 };
 
+export type AlumniStatus = "Bekerja" | "Kuliah" | "Wirausaha";
+
+export type AlumniItem = {
+  name: string;
+  graduationYear: number;
+  major: string;
+  status: AlumniStatus;
+  testimonial: string;
+  image: string;
+};
+
+export type TestimoniOrtuItem = {
+  text: string;
+  name?: string;
+};
+
 export type VisiMisi = {
   visi: string;
   misi: string[];
+};
+
+export type SpmbStep = { title: string; desc: string };
+
+export type SpmbSetting = {
+  label: string;
+  title: string;
+  googleFormEmbedUrl?: string;
+  steps: SpmbStep[];
 };
 
 export type JurusanCard = {
@@ -15,14 +40,21 @@ export type JurusanCard = {
   description: string;
 };
 
+export type PracticeActivity = {
+  image: string;
+  title: string;
+};
+
 export type JurusanItem = {
   id: string;
   name: string;
   fullName: string;
+  image: string;
   description: string;
   whyTitle: string;
   whyText: string;
   skills: string[];
+  practiceImages: PracticeActivity[];
   card1: JurusanCard;
   card2: JurusanCard;
 };
@@ -49,6 +81,7 @@ export type BeritaItem = {
   content: string;
   image: string;
   date: string;
+  category?: "utama" | "lainnya";
   createdAt?: string;
   updatedAt?: string;
 };
@@ -126,16 +159,14 @@ export type ProgramCard = {
 };
 
 export type ProgramSection = {
-  type: "list" | "text";
+  type: "list";
   title: string;
   items?: string[];
-  text?: string;
 };
 
 export type ProgramEntity = {
   id: string;
   title: string;
-  summary: string;
   description: string;
   icon: IconKey;
   cards: ProgramCard[];
@@ -159,8 +190,16 @@ export type ProfilData = {
   desc2: string;
 };
 
+export type HubungiKamiData = {
+  image: string;
+  address?: string;
+  phone?: string;
+  phonePerson?: string;
+  email?: string;
+};
+
 export type Beranda = {
-  heroImage?: string;
+  heroVideoUrl?: string;
   ppdbImage?: string;
   stats: Stat[];
   majors: Major[];

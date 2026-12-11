@@ -5,7 +5,10 @@ import Header from "@/app/components/Header";
 import JsonLd from "@/app/components/JsonLd";
 import PageHero from "@/app/components/PageHero";
 import Reveal from "@/app/components/Reveal";
+import LocalImage from "@/app/components/LocalImage";
 import { CONTACT, SOCIALS } from "@/app/components/site";
+import { getContent } from "@/app/lib/content";
+import type { HubungiKamiData } from "@/app/lib/types";
 import { breadcrumbSchema } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -31,41 +34,57 @@ export const metadata: Metadata = {
   },
 };
 
-const contactItems = [
-  {
-    label: "Alamat",
-    value: CONTACT.address,
-    href: undefined as string | undefined,
-    icon: (
-      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Telepon",
-    value: `${CONTACT.phone} — ${CONTACT.phonePerson}`,
-    href: `tel:${CONTACT.phone.replace(/-/g, "")}`,
-    icon: (
-      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Email",
-    value: CONTACT.email,
-    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}`,
-    icon: (
-      <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-      </svg>
-    ),
-  },
-];
+function whatsappUrl(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  if (!digits) return CONTACT.whatsappUrl;
+  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(
+    "Halo Admin SMK Plus Melati Samarinda, saya ingin bertanya.",
+  )}`;
+}
 
-export default function HubungiKamiPage() {
+export default async function HubungiKamiPage() {
+  const hubungiKami = await getContent<HubungiKamiData>("hubungiKami");
+
+  const address = hubungiKami.address || CONTACT.address;
+  const phone = hubungiKami.phone || CONTACT.phone;
+  const phonePerson = hubungiKami.phonePerson || CONTACT.phonePerson;
+  const email = hubungiKami.email || CONTACT.email;
+
+  const contactItems = [
+    {
+      label: "Alamat",
+      value: address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+      icon: (
+        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+        </svg>
+      ),
+    },
+    {
+      label: "Telepon",
+      value: `${phone} — ${phonePerson}`,
+      href: whatsappUrl(phone),
+      icon: (
+        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+      ),
+    },
+    {
+      label: "Email",
+      value: email,
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`,
+      icon: (
+        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
     <>
       <Header />
@@ -81,7 +100,7 @@ export default function HubungiKamiPage() {
 
         <section className="px-4 py-14">
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
-            <div className="space-y-5">
+            <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
               {contactItems.map((item) => {
                 const inner = (
                   <ClayCard hover className="flex items-center gap-5 p-6">
@@ -136,27 +155,35 @@ export default function HubungiKamiPage() {
             </div>
 
             <Reveal delay={120}>
-              <ClayCard className="flex flex-col p-8 sm:p-10">
-                <span className="clay-chip clay-chip-primary mb-5">
-                  Pesan Cepat
-                </span>
-                <h2 className="text-2xl font-extrabold text-primary-dark">
-                  Kirim Pertanyaanmu
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-                  Gunakan Google Form resmi SMK Plus Melati untuk menyampaikan
-                  pertanyaan atau permohonan informasi.
-                </p>
-                <a
-                  href={CONTACT.googleFormUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clay-btn clay-btn-accent mt-8"
-                >
-                  Buka Form Kontak
-                </a>
-                <div className="mt-auto pt-8">
-                  <div className="clay-inset rounded-3xl p-6 text-sm leading-relaxed text-foreground/75">
+              <ClayCard className="flex flex-col overflow-hidden p-0">
+                <div className="border-b border-primary/10 bg-white/45 px-6 py-7 sm:px-8 sm:py-8">
+                  <span className="clay-chip clay-chip-primary mb-4">
+                    Pesan Cepat
+                  </span>
+                  <h2 className="text-2xl font-extrabold text-primary-dark sm:text-3xl">
+                    SMK Plus Melati
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-foreground/70">
+                    Informasi penerimaan peserta didik baru SMK Plus Melati.
+                  </p>
+                </div>
+
+                {hubungiKami.image && (
+                  <div className="p-4 sm:p-6">
+                    <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_rgba(16,112,176,0.08)]">
+                      <LocalImage
+                        src={hubungiKami.image}
+                        alt="SPMB SMK Plus Melati"
+                        width={800}
+                        height={600}
+                        className="block h-auto max-h-[560px] w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="px-4 pb-4 sm:px-6 sm:pb-6">
+                  <div className="clay-inset rounded-2xl p-5 text-sm leading-7 text-foreground/75 sm:p-6">
                     <p className="font-extrabold text-primary-dark">
                       {CONTACT.name}
                     </p>

@@ -18,40 +18,37 @@ export function normalizeProgramData(data: unknown): ProgramData {
     {
       id: "pelatihan",
       title: "Program Pelatihan",
-      summary: "Pembuatan aplikasi Android dan pencetak wirausaha dengan praktik langsung.",
       description: "Membekali siswa keterampilan praktis yang bisa menjadi keahlian khusus dan bernilai jual tinggi.",
       icon: "training",
       cards: legacy.pelatihan.cards ?? [],
       section: {
         type: "list",
-        title: "Diharapkan dari Program Ini",
+        title: "Kegiatan",
         items: legacy.pelatihan.harapan ?? [],
       },
     },
     {
       id: "asrama",
       title: "Program Asrama",
-      summary: "Kedisiplinan, kebersamaan, dan pembinaan karakter melalui kehidupan asrama.",
       description: "Membentuk kedisiplinan dan kemandirian siswa melalui kegiatan yang terjadwal setiap hari.",
       icon: "dormitory",
       cards: legacy.asrama.cards ?? [],
       section: {
         type: "list",
-        title: "Rutinitas Harian Asrama",
+        title: "Kegiatan",
         items: legacy.asrama.jadwal ?? [],
       },
     },
     {
       id: "keagamaan",
       title: "Program Keagamaan",
-      summary: "Sholat dhuha, mengaji pagi, khataman Al-Qur'an, dan perayaan hari besar.",
       description: "Menanamkan keimanan dan ketaqwaan melalui pengalaman ajaran agama dalam keseharian siswa.",
       icon: "religion",
       cards: legacy.keagamaan.cards ?? [],
       section: {
-        type: "text",
-        title: "Perayaan Hari Besar",
-        text: legacy.keagamaan.perayaanText ?? "",
+        type: "list",
+        title: "Kegiatan",
+        items: legacy.keagamaan.perayaanText ? [legacy.keagamaan.perayaanText] : [],
       },
     },
   ];
@@ -71,14 +68,13 @@ export function isProgramData(value: unknown): value is ProgramData {
     const sectionValid = section === undefined || (
       typeof section === "object" &&
       typeof section.title === "string" &&
-      ((section.type === "list" && Array.isArray(section.items) && section.items.every((value) => typeof value === "string")) ||
-        (section.type === "text" && typeof section.text === "string"))
+      section.type === "list" && Array.isArray(section.items) && section.items.every((value) => typeof value === "string")
     );
     if (
       typeof item.id !== "string" ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) ||
       ids.has(item.id) ||
-      ![item.title, item.summary, item.description].every(
+       ![item.title, item.description].every(
         (field) => typeof field === "string" && field.trim().length > 0,
       ) ||
       !ICONS.includes(item.icon as IconKey) ||

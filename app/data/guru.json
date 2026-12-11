@@ -1,11 +1,11 @@
 [
   {
-    "name": "Muji Hariandi, S.Tr.Kom",
+    "name": "Muji Hariandi S.Tr.Kom Gr",
     "role": "Kepala Sekolah",
     "image": "/images/guru-1.jpg"
   },
   {
-    "name": "Dina, S.Pd",
+    "name": "Dina M.pd",
     "role": "Kepala Tata Usaha",
     "image": "/images/guru-2.jpg"
   },
@@ -28,10 +28,5 @@
     "name": "Dra Sri Wahyuni",
     "role": "",
     "image": "/uploads/1787743306497-b74f0a549606.png"
-  },
-  {
-    "name": "halo",
-    "role": "ini",
-    "image": "/uploads/1789352267914-494acd9dd505.png"
   }
 ]
